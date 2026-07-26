@@ -1,10 +1,9 @@
-import { memo, useEffect } from "react";
+import { memo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   markNotificationAsRead,
   showDrawer,
   hideDrawer,
-  fetchNotifications,
 } from "../../features/notifications/notificationsSlice";
 import NotificationItem from "../NotificationItem/NotificationItem";
 import { StyleSheet, css } from "aphrodite";
@@ -97,13 +96,6 @@ const Notifications = memo(function Notifications() {
   const { notifications, displayDrawer } = useSelector(
     (state) => state.notifications
   );
-
-  useEffect(() => {
-    console.log('[Notifications] mounted, dispatching fetchNotifications');
-    dispatch(fetchNotifications());
-  }, [dispatch]);
-
-  console.log('[Notifications] render, notifications.length =', notifications.length);
 
   const handleDisplayDrawer = () => {
     dispatch(showDrawer());
