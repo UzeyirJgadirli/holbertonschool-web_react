@@ -99,8 +99,11 @@ const Notifications = memo(function Notifications() {
   );
 
   useEffect(() => {
+    console.log('[Notifications] mounted, dispatching fetchNotifications');
     dispatch(fetchNotifications());
   }, [dispatch]);
+
+  console.log('[Notifications] render, notifications.length =', notifications.length);
 
   const handleDisplayDrawer = () => {
     dispatch(showDrawer());

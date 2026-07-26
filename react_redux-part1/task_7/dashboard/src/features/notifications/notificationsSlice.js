@@ -15,7 +15,9 @@ const ENDPOINTS = {
 export const fetchNotifications = createAsyncThunk(
   'notifications/fetchNotifications',
   async () => {
+    console.log('[notificationsSlice] fetching', ENDPOINTS.notifications);
     const response = await axios.get(ENDPOINTS.notifications);
+    console.log('[notificationsSlice] response received:', JSON.stringify(response.data));
     const latestNotif = {
       id: 3,
       type: 'urgent',
@@ -57,9 +59,14 @@ const notificationsSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(fetchNotifications.fulfilled, (state, action) => {
-      state.notifications = action.payload;
-    });
+    builder
+      .addCase(fetchNotifications.fulfilled, (state, action) => {
+        console.log('[notificationsSlice] fetchNotifications.fulfilled, payload:', JSON.stringify(action.payload));
+        state.notifications = action.payload;
+      })
+      .addCase(fetchNotifications.rejected, (state, action) => {
+        console.log('[notificationsSlice] fetchNotifications.rejected:', action.error && action.error.message);
+      });
   },
 });
 
