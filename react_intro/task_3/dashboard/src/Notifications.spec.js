@@ -30,8 +30,8 @@ describe('Notifications component', () => {
   });
 
   test('logs message when close button is clicked', () => {
+    const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
     render(<Notifications />);
-    const consoleSpy = jest.spyOn(console, 'log');
     const buttonElement = screen.getByRole('button');
     fireEvent.click(buttonElement);
 
