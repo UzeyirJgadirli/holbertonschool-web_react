@@ -19,6 +19,8 @@ test('renders the expected text in the app-body and app-footer paragraphs', () =
 
   expect(bodyParagraphElement).toBeInTheDocument();
   expect(footerParagraphElement).toBeInTheDocument();
+  expect(bodyParagraphElement.tagName).toBe('P');
+  expect(footerParagraphElement.tagName).toBe('P');
 });
 
 test('renders an image', () => {
