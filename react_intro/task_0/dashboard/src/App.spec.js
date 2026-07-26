@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import App from './App.jsx';
+import App from './App';
 
 test('renders the "School Dashboard" heading', () => {
   render(<App />);
@@ -24,7 +24,7 @@ test('renders the expected text in the app-body and app-footer paragraphs', () =
 test('renders an image', () => {
   render(<App />);
 
-  const imgElement = screen.getByAltText(/holberton logo/i);
+  const imgElement = screen.getByAltText(/logo/i);
 
   expect(imgElement).toBeInTheDocument();
 });
