@@ -1,0 +1,14 @@
+.notification-items {
+    border: dotted;
+    border-color: crimson;
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+}
+
+[data-priority="default"] {
+    color: blue;
+}
+  
+[data-priority="urgent"] {
+    color: red;
+}

@@ -1,0 +1,34 @@
+.notification-items {
+  position: relative;
+  border: 3px dotted #e1003c;
+  padding: 5px;
+  font-family: 'Roboto', sans-serif;
+}
+
+li[data-priority="default"] {
+  color: blue;
+}
+
+li[data-priority="urgent"] {
+  color: rgb(233, 67, 67);
+}
+
+.notification-items button {
+  position: absolute;
+  right: calc(0% - 480px);
+  top: calc(0% - 480px);
+  background: transparent;
+  transform: scale(0.012);
+  -webkit-transform: scale(0.012);
+  -moz-transform: scale(0.012);
+  -ms-transform: scale(0.012);
+  -o-transform: scale(0.012);
+}
+
+.menuItem {
+  float: right;
+  position: absolute;
+  background-color: red;
+  right: 10px;
+  top: 2px;
+}
