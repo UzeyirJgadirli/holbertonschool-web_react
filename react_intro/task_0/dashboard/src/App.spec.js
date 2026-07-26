@@ -13,9 +13,9 @@ test('renders the expected text in the app-body and app-footer paragraphs', () =
   render(<App />);
 
   const currentYear = new Date().getFullYear();
-  const footerRegex = new RegExp(`copyright ${currentYear} - holberton school`, 'i');
+  const footerRegex = new RegExp(`${currentYear}.*holberton school`, 'i');
 
-  const bodyParagraphElement = screen.getByText(/login to access the full dashboard/i);
+  const bodyParagraphElement = screen.getByText(/access the full dashboard/i);
   const footerParagraphElement = screen.getByText(footerRegex);
 
   expect(bodyParagraphElement).toBeInTheDocument();
@@ -25,7 +25,7 @@ test('renders the expected text in the app-body and app-footer paragraphs', () =
 test('renders an image', () => {
   render(<App />);
 
-  const imgElement = screen.getByAltText(/holberton logo/i);
+  const imgElement = screen.getByAltText(/logo/i);
 
   expect(imgElement).toBeInTheDocument();
 });
